@@ -1,0 +1,23 @@
+<div class="input-section">
+  <div class="selected-values" *ngIf="savedValues.length > 0">
+    <span *ngFor="let value of displayedValues" class="selected-item">
+      {{ value }}
+      <span class="cancel-icon" (click)="removeSaved(value)">
+        <lib-custom-icon name="close" color="textsecondary"></lib-custom-icon>
+      </span>
+    </span>
+    <span *ngIf="extraValues.length > 0" class="extra-item selected-item">
+      {{ extraValues.length }} more
+      <div class="extra-item-dropdown">
+        <span *ngFor="let value of extraValues" class="dropdown-item">
+          {{ value }}
+          <span class="cancel-icon" (click)="removeSaved(value)">
+            <lib-custom-icon
+              name="close"
+              color="textsecondary"></lib-custom-icon>
+          </span>
+        </span>
+      </div>
+    </span>
+  </div>
+</div>

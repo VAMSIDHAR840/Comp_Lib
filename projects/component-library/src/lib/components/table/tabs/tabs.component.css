@@ -1,0 +1,60 @@
+::ng-deep .nav-tabs {
+  display: flex;
+  min-width: 255px;
+  min-height: 32px;
+  width: max-content;
+  border-radius: 6px !important;
+  align-items: flex-start;
+  flex-shrink: 0;
+  border-bottom: unset;
+}
+
+::ng-deep .tab-item {
+  display: flex;
+  height: 32px;
+  /* min-width: 80px; */
+  /* padding: 11px 16px; */
+  border: 1px solid var(--biz-btn-secondary-border-color);
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+.nav-tabs .tab-item:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.nav-tabs .tab-item:last-child {
+  border-radius: 0px 6px 6px 0px;
+}
+::ng-deep .tab-item:hover {
+  border: 2px solid var(--biz-btn-primary-color);
+}
+::ng-deep .tab-item.active {
+  border: 2px solid var(--biz-btn-primary-color);
+}
+::ng-deep .tab-item.active .tab-link {
+  color: var(--biz-btn-primary-color) !important;
+}
+
+::ng-deep .tab-link {
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--biz-text-color) !important;
+  min-width: 80px;
+  height: 100%;
+  text-align: center;
+  justify-content: center !important;
+  display: flex !important;
+  align-items: center !important;
+}
+::ng-deep .first-tab {
+  border-radius: 6px 0 0 6px;
+}
+
+::ng-deep .middle-tab {
+  border-radius: 0;
+}
+
+::ng-deep .last-tab {
+  border-radius: 0 6px 6px 0;
+}

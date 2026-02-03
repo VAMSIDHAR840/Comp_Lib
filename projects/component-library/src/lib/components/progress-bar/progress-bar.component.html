@@ -1,0 +1,32 @@
+<div *ngIf="percentage" class="progress" [style.height]="height">
+  <div
+    class="progress-bar"
+    [style.background]="color"
+    role="progressbar"
+    [style.width.%]="percentage"
+    [attr.aria-valuenow]="percentage"
+    aria-valuemin="0"
+    aria-valuemax="100">
+    <!-- Conditionally display percentage text inside the progress bar -->
+    <span *ngIf="showInsidePercentage" class="percentage-text">
+      {{ percentage }}%
+    </span>
+  </div>
+</div>
+
+<div *ngIf="!percentage">
+  <div
+    class="rounded cpu-border-styles text-light text-center"
+    [style.background-image]="value | bg_color: totalValue">
+    <i *ngIf="value === 0 && totalValue === 0; else showData"> No Data Found</i>
+    <ng-template #showData>
+      <span style="opacity: 0">
+        {{ value | numberDecimal }} / {{ totalValue | numberDecimal }}
+      </span>
+    </ng-template>
+  </div>
+  <span
+    class="d-flex align-items-center justify-content-center moniter-library-color"
+    >{{ value | numberDecimal }} / {{ totalValue | numberDecimal }}</span
+  >
+</div>

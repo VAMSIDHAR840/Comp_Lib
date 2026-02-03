@@ -1,0 +1,282 @@
+<nav class="navbar bdb-navbar">
+  <div class="d-flex align-items-center justify-content-between containerLeft">
+    <div
+      class="d-flex align-items-end flex-column header-icon-wrapper"
+      *ngIf="appName == 'BDB'">
+      <lib-custom-icon
+        style="position: relative; top: 2px"
+        [width]="60"
+        [height]="32"
+        name="bdb"
+        color="primary"></lib-custom-icon>
+      <lib-custom-icon
+        style="position: relative; top: -3px"
+        [width]="42"
+        [height]="10"
+        name="bdb_text"
+        color="primary"></lib-custom-icon>
+    </div>
+    <img
+      class="img-fluid d-flex"
+      style="height: 25px"
+      [src]="logoUrl"
+      *ngIf="appName !== 'BDB'"
+      alt="" />
+  </div>
+  <div class="d-flex align-items-center justify-content-between containerRight">
+    <div
+      class="bdbsearch"
+      (keydown)="onKeyDown($event)"
+      tabindex="0"
+      *ngIf="!isMobile">
+      <lib-search
+        class="search-bar"
+        (filterValue)="globalFilter($event)"
+        (click)="searchTriggered = true">
+      </lib-search>
+
+      <div
+        class="dropdown w-100"
+        *ngIf="searchTriggered && searchResults.length">
+        <div class="dropdown-menu show">
+          <ng-container *ngIf="searchResults.length">
+            <ng-container *ngFor="let item of searchResults; let i = index">
+              <!-- For Report -->
+              <a
+                *ngIf="item.Asset_Type === 'Report'"
+                class="dropdown-item sidebar-item1"
+                [class.active]="i === activeIndex"
+                [style.opacity]="item.User_id !== userIdFromSession ? 0.5 : 1"
+                (click)="
+                  item.User_id === userIdFromSession &&
+                    navigateGlobalSearch(item)
+                ">
+                <div class="d-flex">
+                  <div class="me-2 my-auto">
+                    <lib-custom-icon
+                      [name]="item.keys.Icon_Name"
+                      [width]="24"
+                      [height]="24"></lib-custom-icon>
+                  </div>
+                  <div>
+                    <p class="mb-1 search-title--p">{{ item.Asset_Name }}</p>
+                    <p class="mb-0 search-subtext--p">{{ item.Asset_Type }}</p>
+                  </div>
+                </div>
+              </a>
+
+              <!-- For Non-Report -->
+              <a
+                *ngIf="item.Asset_Type === 'Dashboard'"
+                class="dropdown-item sidebar-item1"
+                [class.active]="i === activeIndex"
+                (click)="navigateGlobalSearch(item)">
+                <div class="d-flex">
+                  <div class="me-2 my-auto">
+                    <lib-custom-icon
+                      [name]="item.keys.Icon_Name"
+                      [width]="24"
+                      [height]="24"></lib-custom-icon>
+                  </div>
+                  <div>
+                    <p style="font-size: 7px !important">{{ item | json }}</p>
+                    <p class="mb-1 search-title--p">{{ item.Asset_Name }}</p>
+                    <p class="mb-0 search-subtext--p">{{ item.Asset_Type }}</p>
+                  </div>
+                </div>
+              </a>
+              <a
+                *ngIf="
+                  item.Asset_Type !== 'Report' &&
+                  item.Asset_Type !== 'Dashboard'
+                "
+                class="dropdown-item sidebar-item1"
+                [class.active]="i === activeIndex"
+                (click)="navigateGlobalSearch(item)">
+                <div class="d-flex">
+                  <div class="me-2 my-auto">
+                    <lib-custom-icon
+                      [name]="item.keys.Icon_Name"
+                      [width]="24"
+                      [height]="24"></lib-custom-icon>
+                  </div>
+                  <div>
+                    <p class="mb-1 search-title--p">{{ item.Asset_Name }}</p>
+                    <p class="mb-0 search-subtext--p">{{ item.Asset_Type }}</p>
+                  </div>
+                </div>
+              </a>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex">
+      <div class="btn-group mx-2" *ngIf="!isMobile">
+        <lib-button
+          data-toggle="dropdown"
+          aria-haspopup="true"
+          aria-expanded="false">
+          <div class="workspace_btn">
+            <div class="workspace_select"></div>
+            <div class="mx-2">Workspace: {{ workspaceData || 'Default' }}</div>
+          </div>
+        </lib-button>
+      </div>
+
+      <div class="d-flex">
+        <div class="bdbSuite btn-group mx-2" *ngIf="!isMobile">
+          <lib-button
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            preffixIcon="apps"
+            [matTooltip]="'Apps'"
+            [matTooltipClass]="'mat-mdc-tooltip'"
+            matTooltipPosition="below">
+          </lib-button>
+          <ul class="dropdown-menu">
+            <div *ngFor="let item of permissions">
+              <li
+                class="sidebar-item dropdown-item"
+                (mouseenter)="collapsed && showPopup(item)"
+                (mouseleave)="collapsed && hidePopup(item)">
+                <a
+                  style="text-decoration: none"
+                  (click)="navigateBy(item, item.route)">
+                  <lib-custom-icon
+                    [width]="50"
+                    [height]="50"
+                    [name]="item.icon"
+                    [color]="'secondary'">
+                  </lib-custom-icon>
+
+                  <div *ngIf="!collapsed" class="flex-grow-1">
+                    {{ item.name }}
+                  </div>
+                </a>
+              </li>
+            </div>
+          </ul>
+        </div>
+
+        <div class="divider" *ngIf="!isMobile"></div>
+
+        <div class="notifications btn-group mx-2" *ngIf="!isMobile">
+          <lib-button
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            preffixIcon="notification"
+            [matTooltip]="'Notifications'"
+            [matTooltipClass]="'mat-mdc-tooltip'"
+            matTooltipPosition="below">
+          </lib-button>
+          <span class="notificationCount">{{ notificationCount }}</span>
+          <ul class="dropdown-menu">
+            <div class="seeAll">
+              Last {{ notifications.length }} Unread Notifications
+              <a (click)="seeAll()">See All</a>
+            </div>
+            <div *ngFor="let item of notifications">
+              <li
+                (mouseenter)="collapsed && showPopup(item)"
+                (mouseleave)="collapsed && hidePopup(item)">
+                <span>{{ item.notificationMessageId?.subject }}</span>
+                <span>{{ item.notificationMessageId?.message }}</span>
+              </li>
+            </div>
+          </ul>
+        </div>
+
+        <div class="divider" *ngIf="!isMobile"></div>
+
+        <div class="btn-group mx-2 d-flex align-items-center">
+          <div class="" *ngIf="myAccount">
+            <div class="letter-block2">
+              <span>{{ userInfo.fullName | slice: 0 : 1 }}</span>
+            </div>
+          </div>
+          <lib-button
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            suffixIcon="dropdown">
+            {{ userInfo.userName }}</lib-button
+          >
+          <div
+            class="dropdown-menu userInfoDropdown m-0"
+            [ngStyle]="{ left: -160 + userInfo.fullName?.length * 2 + 'px' }">
+            <div class="account_pop bvz-header-btn-color p-0" id="user_info">
+              <div class="userinfo_drop" *ngIf="myAccount">
+                <div class="letter-block">
+                  <span>{{ userInfo.fullName | slice: 0 : 1 }}</span>
+                </div>
+                <div class="userdetials">
+                  <h4>
+                    <span class="hidden-xs">{{ userInfo.fullName }}</span>
+                  </h4>
+                  <p>{{ userInfo.emailID }}</p>
+                  <p>Tenant: {{ tenantName }}</p>
+                </div>
+              </div>
+              <a
+                class="dropdown-item"
+                (click)="navigateBy('', myaccountRoute)"
+                *ngIf="myAccount">
+                <span>
+                  <lib-custom-icon
+                    [width]="27"
+                    [height]="27"
+                    [name]="'myAccount'"
+                    [color]="'secondary'"
+                    class="dropdown-item-icon"></lib-custom-icon>
+                </span>
+                <span>My Account</span>
+              </a>
+              <a
+                class="dropdown-item"
+                (click)="navigateBy('', aboutRoute)"
+                *ngIf="about">
+                <span>
+                  <lib-custom-icon
+                    [width]="21"
+                    [height]="21"
+                    [name]="'about'"
+                    [color]="'secondary'"
+                    class="dropdown-item-icon"></lib-custom-icon>
+                </span>
+                <span>About</span>
+              </a>
+              <a
+                class="dropdown-item"
+                (click)="navigateBy('', adminRoute)"
+                *ngIf="setting">
+                <span>
+                  <lib-custom-icon
+                    [width]="21"
+                    [height]="21"
+                    [name]="'settings'"
+                    [color]="'secondary'"
+                    class="dropdown-item-icon"></lib-custom-icon>
+                </span>
+                <span>Settings</span>
+              </a>
+              <a class="dropdown-item" (click)="logout()" *ngIf="signOut">
+                <span>
+                  <lib-custom-icon
+                    [width]="21"
+                    [height]="21"
+                    [name]="'signOut'"
+                    [color]="'secondary'"
+                    class="dropdown-item-icon"></lib-custom-icon>
+                </span>
+                <span>Sign Out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,10 @@
+<lib-container title="Icons">
+  <div class="d-flex flex-wrap" style="column-gap: 15px; row-gap: 15px">
+    <ng-container *ngFor="let icon of iconList">
+      <div class="d-flex flex-column align-items-center p-2">
+        <lib-custom-icon [name]="icon" color="primary"></lib-custom-icon>
+        <span>{{ icon }}</span>
+      </div>
+    </ng-container>
+  </div>
+</lib-container>

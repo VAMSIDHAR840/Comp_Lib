@@ -1,0 +1,22 @@
+<div
+  [style.border]="getBorderStyle()"
+  [style.backgroundColor]="getBackgroundColor()"
+  *ngIf="isVisible"
+  class="alert d-flex justify-content-between align-items-center">
+  <div class="d-flex align-items-center">
+    <lib-custom-icon
+      [height]="16"
+      [width]="16"
+      [color]="getTextColor()"
+      name="exclamation"></lib-custom-icon>
+    <div class="alert-text" [style.color]="getTextColor()">{{ label }}</div>
+  </div>
+  <div style="cursor: pointer">
+    <lib-custom-icon
+      [height]="16"
+      [width]="16"
+      [color]="getTextColor()"
+      (click)="closeAlert()"
+      name="close"></lib-custom-icon>
+  </div>
+</div>

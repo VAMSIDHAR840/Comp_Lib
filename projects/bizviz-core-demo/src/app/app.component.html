@@ -1,0 +1,78 @@
+<app-tob-bar-component></app-tob-bar-component>
+<div class="d-flex" style="height: calc(100vh - 49px)">
+  <app-side-bar-component></app-side-bar-component>
+
+  <div>
+    <div class="p-3 w-100 h-100 overflow-auto">
+      <div>
+        <app-icon-list></app-icon-list>
+        <app-date-picker-component class="p-2"></app-date-picker-component>
+        <app-switch-component class="p-2"></app-switch-component>
+        <app-step-input-component></app-step-input-component>
+        <app-label-component></app-label-component>
+        <app-filter-button-component class="p-2"></app-filter-button-component>
+        <app-button-component class="p-2"></app-button-component>
+        <app-alert-component class="p-2"></app-alert-component>
+        <app-notification-component class="p-2"></app-notification-component>
+        <app-breadcrumb-component class="p-2"></app-breadcrumb-component>
+        <app-progress-bar-component class="p-2"></app-progress-bar-component>
+        <app-inputfield-dropdown-component
+          class="p-2"></app-inputfield-dropdown-component>
+        <app-toggle-components class="p-2"></app-toggle-components>
+        <app-tabs-component class="p-2"></app-tabs-component>
+        <app-tab-bar-component class="p-2"></app-tab-bar-component>
+        <app-connector-list-component
+          class="p-2"></app-connector-list-component>
+        <div style="height: 500px">
+          <app-table-component class="p-2"></app-table-component>
+        </div>
+        <lib-container title="Loader">
+          <div class="d-flex">
+            <lib-loader-component [spinSize]="10"></lib-loader-component>
+            <lib-loader-component [spinSize]="20"></lib-loader-component>
+            <lib-loader-component [spinSize]="40"></lib-loader-component>
+            <lib-loader-component [spinSize]="60"></lib-loader-component>
+          </div>
+        </lib-container>
+
+        <input
+          type="email"
+          class="form-control"
+          id="exampleFormControlInput1"
+          required
+          placeholder="Placeholder Text" />
+        <input
+          type="email"
+          class="form-control"
+          id="exampleFormControlInput1"
+          required
+          placeholder="Type Here" />
+
+        <select
+          class="form-select form-select-sm"
+          aria-label=".form-select-sm example">
+          <option class="dropdown-item" *ngFor="let item of items" selected>
+            {{ item.value }}
+          </option>
+        </select>
+        <app-avatar-component></app-avatar-component>
+        <app-model></app-model>
+        <app-chip-component></app-chip-component>
+        <app-segment-component></app-segment-component>
+        <lib-container title="Data DropDown Table">
+          <lib-collapse
+            [dropDownData]="accordionItems"
+            [dropDownName]="selectedValue">
+            <ng-container>
+              <div class="accordion-body" *ngFor="let item of accordionItems">
+                {{ item.header }}
+              </div>
+            </ng-container>
+          </lib-collapse>
+        </lib-container>
+      </div>
+    </div>
+  </div>
+</div>
+<button (click)="loadData()">Load Data</button>
+<lib-spinner [isShowSpinner]="isShowSpinner"></lib-spinner>

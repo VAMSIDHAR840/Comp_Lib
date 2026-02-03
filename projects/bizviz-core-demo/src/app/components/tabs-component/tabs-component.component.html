@@ -1,0 +1,59 @@
+<lib-container title="Tabs">
+  <lib-tabs [tabs]="tabs">
+    <!-- Content for Tab 1 -->
+    <div *ngIf="tabs[0].active" class="tab-pane active show">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="grid-item">Grid Content 1</div>
+        </div>
+        <div class="col-md-6">
+          <div class="grid-item">Grid Content 2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content for Tab 2 -->
+    <div *ngIf="tabs[1].active" class="tab-pane active show">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Column 1</th>
+            <th>Column 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Data 1</td>
+            <td>Data 2</td>
+          </tr>
+          <tr>
+            <td>Data 3</td>
+            <td>Data 4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Content for Tab 3 -->
+    <div *ngIf="tabs[2].active" class="tab-pane active show">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Column 1</th>
+            <th>Column 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Data 1</td>
+            <td>Data 2</td>
+          </tr>
+          <tr>
+            <td>Data 3</td>
+            <td>Data 4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </lib-tabs>
+</lib-container>

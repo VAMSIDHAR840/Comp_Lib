@@ -1,0 +1,84 @@
+<lib-container title="Table">
+  <div class="d-flex">
+    <lib-button
+      [classNames]="expandRow ? 'biz-btn-primary' : 'biz-btn-secondary'"
+      (onClick)="expandRow = !expandRow"
+      >Expand Row</lib-button
+    >
+    <lib-button
+      [classNames]="selectable ? 'biz-btn-primary' : 'biz-btn-secondary'"
+      (onClick)="selectable = !selectable"
+      >Multi Select Row</lib-button
+    >
+    <lib-button
+      [classNames]="selectRow ? 'biz-btn-primary' : 'biz-btn-secondary'"
+      (onClick)="selectRow = !selectRow"
+      >Select Row</lib-button
+    >
+    <lib-button
+      [classNames]="tableHover ? 'biz-btn-primary' : 'biz-btn-secondary'"
+      (onClick)="tableHover = !tableHover"
+      >Table Hover</lib-button
+    >
+    <lib-button
+      [classNames]="!hideHeader ? 'biz-btn-primary' : 'biz-btn-secondary'"
+      (onClick)="hideHeader = !hideHeader"
+      >Hide Header</lib-button
+    >
+    <lib-button
+      classNames="biz-btn-primary"
+      (onClick)="
+        rowColumn = rowColumn === 'row-table' ? 'column-table' : 'row-table'
+      "
+      >{{
+        rowColumn === 'row-table' ? 'Row Table' : 'Column Table'
+      }}</lib-button
+    >
+  </div>
+  <div style="height: 70%">
+    <lib-table
+      [expandRow]="expandRow"
+      [classNames]="rowColumn"
+      [tableColumns]="tableColumns"
+      [selectRow]="selectRow"
+      [selectable]="selectable"
+      [tableData]="tableData"
+      [tableHover]="tableHover"
+      [hideHeader]="hideHeader"
+      (columnSelected)="onColumnSelected($event)"
+      (rowAction)="onRowAction($event)">
+      <p>expanded row</p>
+      <p>expanded row</p>
+      <p>expanded row</p>
+      <p>expanded row</p>
+    </lib-table>
+  </div>
+</lib-container>
+
+<ng-template #nameTemplate let-row="row">
+  <span>{{ row.data.name }}</span>
+</ng-template>
+
+<ng-template #recentRunsTemplate let-row="row">
+  <div>
+    <ng-container *ngFor="let run of row.recentRuns">
+      <span
+        [class.text-success]="run === 'success'"
+        [class.text-danger]="run === 'failure'"
+        [class.text-warning]="run === 'pending'">
+        {{ run }}
+      </span>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #actionsTemplate let-row="row">
+  <lib-button
+    buttonType="icon"
+    icon="edit"
+    (click)="onActivate(row)"></lib-button>
+  <lib-button
+    buttonType="icon"
+    icon="edit"
+    (click)="onActivate(row)"></lib-button>
+</ng-template>

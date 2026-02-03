@@ -1,0 +1,17 @@
+<ul class="custom-nav-tabs">
+  <li
+    class="custom-tab-item"
+    *ngFor="let tabbar1 of tabbar"
+    [class.active]="tabbar1.active"
+    (click)="selectTab(tabbar1)">
+    <a class="custom-tab-link">{{ tabbar1.title }}</a>
+  </li>
+</ul>
+<div class="custom-tab-content">
+  <div
+    *ngFor="let tabbar1 of tabbar"
+    class="custom-tab-pane"
+    [class.active]="tabbar1.active">
+    {{ tabbar1.content }}
+  </div>
+</div>

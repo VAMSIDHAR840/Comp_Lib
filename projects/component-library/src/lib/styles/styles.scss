@@ -1,0 +1,322 @@
+/* Default (Light Theme) */
+
+:root {
+  --lib-progress-success-color: #96d887;
+  --lib-progress-danger-dark-color: #ce0000;
+  --lib-progress-danger-light-color: #f55d5d;
+  --biz-custom-loader: #eeeeee;
+  --biz-loader: #ffffff;
+  --alert-danger-color: #fef5f5;
+  --alert-warning-color: #fffdfc;
+  --alert-success-color: #edf9f0;
+  --dropdown-background-color: #fcfaff;
+  --dropdown-border-color: #525252;
+  --biz-primary-color: #7c4dff;
+  --biz-secondary-color: #616161;
+  // --biz-danger-color: #d46357;
+  --biz-warning-color: #febe5d;
+  --biz-success-color: #287d3c;
+  --biz-danger-color: #da1414;
+  --biz-notification-warning-color: #e99e2b;
+  --biz-dropdown-hover-color: #e4dbff;
+
+  --biz-btn-primary-color: #5925dc;
+  --biz-btn-primary-border-color: #bdb4fe;
+  --biz-btn-secondary-color: #616161;
+  --biz-btn-secondary-border-color: #c0cdd8;
+  --btn-breadcrumb-text: #989fa6;
+
+  --biz-progress-bar-primary: #7a5af8;
+  --biz-progress-bar-success: #287d3c;
+
+  --biz-border-color: #d9d9d9;
+
+  /* Backgrounds for light theme */
+  --biz-session-bg-color: #f5f5ff;
+  --biz-header-bg-color: #ffffff;
+  --biz-text-color: #616161;
+
+  --biz-alert-success: #edf9f0;
+  --biz-alert-warning: #fff4ec;
+  --biz-alert-secondary: #f2f0f9;
+  --biz-input-backround: #fcfaff;
+  --semantic-blue-lable: #1e88e5;
+  --calender-range-color: #c8cfff;
+  --calender-selected-color: #7c4dff;
+  --button-disabled-stroke: #d1cbcb;
+  /* Card theme */
+  --biz-card-bg: #fff;
+
+  /* Backgrounds for border */
+  --biz-border-primary: #777;
+  --biz-alert-border-warning: #eaa132;
+  --biz-alert-danger: #feefef;
+  --biz-alert-background: #fff;
+  // --biz-input-border: #7c4dff;
+
+  --biz-container-bg: #fff;
+  --biz-container-box-shadow: #0000001f;
+  --biz-container-border-color: #777;
+  --biz-input-dropdown-bg: #fff;
+  --biz-input-dropdown-border: #fcfaff;
+  --biz-secondary-text-color: #525252;
+  --biz-input-dropdown-border: #989fa6;
+  --biz-input-dropdown-backgroud: #fcfaff;
+  --biz-input-dropdown-active: #7c4dff;
+  --biz-switch-pressed: #5925dc;
+  --biz-switch-container-border: #777;
+
+  --biz-table-bg: #fff;
+  --biz-table-row-select: rgba(198, 181, 248, 0.51);
+  --biz-table-row-hover: rgba(201, 201, 228, 0.69);
+
+  --biz-scrollbar-bg: #e8e8e8;
+  --biz-scrollbar-thumb: #c8c8c8;
+  --biz-scrollbar-track: #e8e8e8;
+  --biz-mark-header-bg: #f5f5f5;
+  --biz-table-header-bg: #eee6fc;
+  --biz-table-evenchild-bg: #fcfaff;
+  --biz-table-oddchild-bg: #fff;
+  --biz-dashboard: #7e38b7;
+  --biz-report: #42399f;
+  --biz-data-agent: #c43f45;
+  --biz-forms: #5a1bac;
+  --biz-datasheet: #138950;
+  --biz-story: #ed9e3e;
+  --biz-link: #10adc9;
+  --biz-dataset-count: #11aeda;
+  --biz-tables-count: #1e34f6;
+  --biz-feature-count: #65c010;
+  --biz-api-count: #f6942c;
+}
+
+/* Dark Theme */
+[data-theme='dark'] {
+  --lib-progress-success-color: #6bb366;
+  --lib-progress-danger-dark-color: #ff4c4c;
+  --lib-progress-danger-light-color: #fc7061;
+  --biz-custom-loader: #11171c;
+  --biz-loader: #000;
+  --alert-danger-color: #1b1206;
+  --alert-warning-color: #1b1206;
+  --alert-success-color: #1b1206;
+  --biz-alert-border-warning: #ffcc7e;
+  --dropdown-background-color: #11171c;
+  --dropdown-border-color: #d9d9d9;
+  --biz-primary-color: #c5b5fe;
+  --biz-secondary-color: #d9d9d9;
+  --biz-danger-color: #fc7061;
+  --biz-warning-color: #ffcc7e;
+  --biz-success-color: #34a853;
+
+  --biz-btn-primary-color: #6e56cf;
+  --biz-btn-primary-border-color: #bdb4fe;
+  --biz-btn-secondary-color: #d9d9d9;
+  --biz-btn-secondary-border-color: #5d5d5d;
+  --biz-dropdown-hover-color: #404754;
+
+  --biz-border-color: #5d5d5d;
+  --calender-range-color: #6e56cf;
+  --calender-selected-color: #3d2d92;
+  --button-disabled-stroke: #5c5c5c;
+  /* Backgrounds for dark theme */
+  --biz-session-bg-color: #11171c;
+  --biz-header-bg-color: #0c0f12;
+  --biz-text-color: #d9d9d9;
+  --biz-alert-background: #1c222c;
+
+  --biz-switch-pressed: #bdb4fe;
+  --biz-switch-container-border: #c0cdd8;
+
+  /* Card theme */
+  --biz-card-bg: #1c222c;
+
+  --biz-container-bg: #1c222c;
+  --biz-container-box-shadow: #0000001f;
+  --biz-container-border-color: #f4f4f4;
+  --biz-alert-succes: #1b1206;
+  --biz-alert-warning: #1b1206;
+  --biz-alert-secondary: #1b1206;
+  --biz-alert-success: #1b1206;
+  --biz-alert-danger: #1b1206;
+  --biz-border-primary: #d9d9d9;
+  --biz-input-dropdown-bg: #11171c;
+  --biz-input-dropdown-border: #11171c;
+  --biz-secondary-text-color: #d9d9d9;
+  --biz-input-dropdown-border: #6e6e6e;
+  --biz-input-dropdown-backgroud: #11171c;
+
+  --biz-table-bg: #1c222c;
+  --biz-table-row-select: #1f1636;
+  --biz-table-row-hover: #1a1f28;
+
+  --biz-scrollbar-bg: #464b4f;
+  --biz-scrollbar-thumb: #9a9a9a;
+  --biz-scrollbar-track: #464b4f;
+
+  --biz-mark-header-bg: #1c222c;
+  --biz-table-header-bg: #11171c;
+  --biz-table-evenchild-bg: #11171c;
+  --biz-table-oddchild-bg: #1c222c;
+  --biz-dashboard: #904ec5;
+  --biz-report: #42399f;
+  --biz-data-agent: #c43f45;
+  --biz-forms: #660edb;
+  --biz-datasheet: #138950;
+  --biz-story: #ed9e3e;
+  --biz-link: #10adc9;
+  --biz-dataset-count: #11aeda;
+  --biz-tables-count: #1e34f6;
+  --biz-feature-count: #65c010;
+  --biz-api-count: #f6942c;
+}
+
+body {
+  font-size: 14px !important;
+  color: var(--biz-text-color) !important;
+  background-color: var(--biz-session-bg-color) !important;
+  font-family: Lato !important;
+}
+
+/* For Webkit Browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--biz-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--biz-scrollbar-thumb);
+  border-radius: 8px;
+}
+
+.biz-primary {
+  color: var(--biz-primary-color) !important;
+}
+
+.biz-secondary {
+  color: var(--biz-secondary-color) !important;
+}
+
+.biz-danger {
+  color: var(--biz-danger-color) !important;
+}
+
+.biz-warning {
+  color: var(--biz-warning-color) !important;
+}
+
+.biz-success {
+  color: var(--biz-success-color) !important;
+}
+
+.biz-bg-primary {
+  background-color: var(--biz-primary-color) !important;
+}
+
+.biz-bg-secondary {
+  background-color: var(--biz-secondary-color) !important;
+}
+
+.biz-bg-danger {
+  background-color: var(--biz-danger-color) !important;
+}
+
+.biz-bg-warning {
+  background-color: var(--biz-warning-color) !important;
+}
+
+.biz-bg-success {
+  background-color: var(--biz-success-color) !important;
+}
+
+// ***** tool-tip ***
+.tooltip.show {
+  opacity: 1 !important;
+}
+
+.tooltip-inner {
+  background-color: var(--biz-container-bg) !important;
+  color: var(--biz-text-color) !important;
+  font-size: 14px;
+  padding: 20px 16px !important;
+  border-radius: 4px;
+  opacity: 1 !important;
+  border: 0.5px solid var(--biz-btn-secondary-border-color);
+}
+
+// .bs-tooltip-top .tooltip-arrow::before {
+//   border-top-color: var(--biz-btn-secondary-border-color) !important;
+// }
+
+// .bs-tooltip-bottom .tooltip-arrow::before {
+//   border-bottom-color: var(--biz-btn-secondary-border-color) !important;
+// }
+
+// .bs-tooltip-start .tooltip-arrow::before,
+// .bs-tooltip-left .tooltip-arrow::before {
+//   border-left-color: var(--biz-btn-secondary-border-color) !important;
+// }
+
+// .bs-tooltip-end .tooltip-arrow::before,
+// .bs-tooltip-right .tooltip-arrow::before {
+//   border-right-color: var(--biz-btn-secondary-border-color) !important;
+// }
+
+// ***** tool-tip-end *********
+
+@import '~bootstrap/scss/bootstrap';
+
+/* Material Tooltip Styles */
+.mat-mdc-tooltip-trigger {
+  touch-action: auto !important;
+}
+
+.mat-mdc-tooltip {
+  --mdc-plain-tooltip-supporting-text-size: 14px !important;
+  --mdc-plain-tooltip-container-shape: 4px !important;
+  --mdc-plain-tooltip-supporting-text-weight: 400 !important;
+  --mdc-plain-tooltip-container-color: var(--biz-container-bg) !important;
+  --mdc-plain-tooltip-supporting-text-color: var(--biz-text-color) !important;
+  --mdc-plain-tooltip-container-height: auto !important;
+  --mdc-plain-tooltip-container-padding: 20px 16px !important;
+}
+
+.mdc-tooltip.mat-mdc-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--biz-container-bg) !important;
+    color: var(--biz-text-color) !important;
+    font-size: 14px !important;
+    padding: 20px 16px !important;
+    border-radius: 4px !important;
+    border: 0.5px solid var(--biz-btn-secondary-border-color) !important;
+    min-height: unset !important;
+    max-width: 250px !important;
+    font-weight: normal !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Ensure tooltip is visible */
+.mat-mdc-tooltip.mdc-tooltip--shown {
+  opacity: 1 !important;
+  z-index: 99999 !important;
+}
+
+/* Bootstrap tooltip styles */
+.tooltip.show {
+  opacity: 1 !important;
+}
+
+.tooltip-inner {
+  background-color: var(--biz-container-bg) !important;
+  color: var(--biz-text-color) !important;
+  font-size: 14px;
+  padding: 20px 16px !important;
+  border-radius: 4px;
+  opacity: 1 !important;
+  border: 0.5px solid var(--biz-btn-secondary-border-color);
+}

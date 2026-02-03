@@ -1,0 +1,42 @@
+<ul class="list-group">
+  <li
+    class="list-item d-flex align-items-center align-self-stretch justify-content-between"
+    [class.selected]="isItemSelected(item)"
+    *ngFor="let item of listItems; let i = index"
+    (mouseenter)="hoveredIndex = i"
+    (mouseleave)="hoveredIndex = null">
+    <div
+      class="dbicon d-flex align-items-center"
+      (click)="handleDataClick(item)">
+      <lib-custom-icon
+        *ngIf="item.icon"
+        [name]="item.icon"
+        [color]="
+          isItemSelected(item) || hoveredIndex === i ? 'primary' : 'secondary'
+        "></lib-custom-icon>
+      <div class="conDetails">
+        <div class="conname align-self-stretch" [title]="item.name">
+          {{ item.name }}
+        </div>
+        <div
+          *ngIf="!isDatastore"
+          class="contype align-self-stretch"
+          [title]="item.type">
+          {{ item.type }}
+        </div>
+      </div>
+    </div>
+    <div class="editOptions justify-content-between align-items-center">
+      <lib-custom-icon
+        [name]="isDatastore ? 'pin' : 'edit'"
+        [color]="
+          isItemSelected(item) || hoveredIndex === i ? 'primary' : 'secondary'
+        "
+        (click)="onClick(isDatastore ? 'pin' : 'edit', item)"></lib-custom-icon>
+      <lib-custom-icon
+        name="more"
+        [color]="hoveredIndex === i ? 'primary' : 'secondary'"
+        (click)="moreClick('more', item)"></lib-custom-icon>
+    </div>
+  </li>
+</ul>

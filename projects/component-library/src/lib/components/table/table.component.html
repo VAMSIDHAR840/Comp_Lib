@@ -1,0 +1,143 @@
+<div class="w-100 h-100 position-relative">
+  <div
+    class="w-100 table-wrapper"
+    [style.height]="hidePaginator ? '100%' : 'calc(100% - 40px)'">
+    <table class="custom-table" [class]="classNames">
+      <thead [class.d-none]="hideHeader">
+        <tr class="header-row">
+          <!-- Add a checkbox header column if selectable -->
+          <th *ngIf="selectable">
+            <input
+              type="checkbox"
+              [checked]="
+                selectedRows.length === _tableData.length &&
+                _tableData.length > 0
+              "
+              (change)="toggleSelectAll($event)" />
+          </th>
+          <th
+            *ngFor="let column of tableColumns"
+            (click)="selectColumn(column)"
+            [class.selected-column]="column === selectedColumn">
+            <div class="d-flex justify-content-between">
+              <span>{{ column.header }}</span>
+              <ng-container *ngIf="column.icon">
+                <lib-custom-icon [name]="column.icon"></lib-custom-icon>
+              </ng-container>
+            </div>
+          </th>
+          <th *ngIf="expandRow"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="!loader">
+          <ng-container *ngFor="let row of paginatedData">
+            <tr
+              [class.hover-pointer]="tableHover"
+              [class.selected-row]="
+                selectRow &&
+                (row?._id === selectedRow?._id || row?.id === selectedRow?.id)
+              "
+              (click)="selectRow && clickRow(row)"
+              (dblclick)="selectRow && onRowDoubleClick(row)">
+              <td *ngIf="selectable">
+                <input
+                  type="checkbox"
+                  [checked]="selectedRows.includes(row)"
+                  (change)="toggleSelection(row, $event)" />
+              </td>
+              <td
+                *ngFor="let column of tableColumns; let i = index"
+                [style]="column.style">
+                <div class="d-flex align-items-center">
+                  <ng-container *ngIf="column.template; else defaultCell">
+                    <ng-container
+                      *ngTemplateOutlet="
+                        column.template;
+                        context: { row: row }
+                      ">
+                    </ng-container>
+                  </ng-container>
+
+                  <ng-template #defaultCell>
+                    <ng-container
+                      *ngIf="isObject(row[column.columnDef]); else simpleValue">
+                      <pre>{{ row[column.columnDef] | json }}</pre>
+                    </ng-container>
+                    <ng-template #simpleValue>
+                      {{ row[column.columnDef] }}
+                    </ng-template>
+                  </ng-template>
+                </div>
+              </td>
+              <td *ngIf="expandRow" style="width: 50px">
+                <lib-button
+                  buttonType="icon"
+                  [icon]="expandedRow === row ? 'arrow_up' : 'arrow_down'"
+                  (click)="toggleExpandRow(row)"></lib-button>
+              </td>
+            </tr>
+            <tr *ngIf="expandRow && expandedRow === row">
+              <td colspan="100%">
+                <ng-content *ngIf="expandedRow === row"></ng-content>
+              </td>
+            </tr>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="loader">
+          <ng-content select="[loader]"></ng-content>
+        </ng-container>
+      </tbody>
+    </table>
+    <ng-container *ngIf="(!paginatedData || !paginatedData.length) && !loader">
+      <div class="no-table-data">No Data Found</div>
+    </ng-container>
+  </div>
+
+  <!-- Paginator -->
+  <nav
+    *ngIf="!hidePaginator"
+    class="d-flex justify-content-end align-items-center mt-2"
+    role="navigation">
+    <ul class="pagination justify-content-center custom-pagination mb-0 d-flex">
+      <li
+        class="page-item next-previous"
+        [class.disabled]="
+          currentPage === 1 || !paginatedData || !paginatedData.length
+        ">
+        <a
+          class="page-link d-flex align-items-center w-100 h-100"
+          (click)="changePage(currentPage - 1)"
+          aria-label="Previous">
+          <span aria-hidden="true">Prev</span>
+        </a>
+      </li>
+      <li
+        *ngFor="let page of pages"
+        class="page-item page-numbers"
+        [class.disabled]="!paginatedData || !paginatedData.length"
+        [class.active]="page === currentPage"
+        [class.width-50]="page >= 1000 && page <= 9999"
+        [class.width-42]="page >= 100 && page <= 999"
+        [class.width-32]="page < 100">
+        <a
+          class="page-link h-100 w-100 d-flex align-items-center"
+          (click)="changePage(page)"
+          >{{ page }}</a
+        >
+      </li>
+      <li
+        class="page-item next-previous"
+        [class.disabled]="
+          currentPage === totalPages || !paginatedData || !paginatedData.length
+        ">
+        <a
+          class="page-link d-flex align-items-center w-100 h-100"
+          (click)="changePage(currentPage + 1)"
+          aria-label="Next">
+          <span aria-hidden="true">Next</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

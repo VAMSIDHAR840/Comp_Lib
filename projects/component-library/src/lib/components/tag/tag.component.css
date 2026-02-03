@@ -1,0 +1,36 @@
+.label-container {
+  display: inline-flex;
+  padding: 4px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 16px;
+  font-family: Lato;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  cursor: default;
+  border: 1px solid var(--biz-secondary-color);
+  color: var(--biz-secondary-color);
+}
+
+.biz-success {
+  border-color: var(--biz-success-color) !important;
+  color: var(--biz-success-color) !important;
+}
+
+.biz-danger {
+  border-color: var(--biz-danger-color) !important;
+  color: var(--biz-danger-color) !important;
+}
+
+.biz-warning {
+  border-color: var(--biz-warning-color) !important;
+  color: var(--biz-warning-color) !important;
+}
+
+.biz-primary {
+  border-color: var(--biz-primary-color) !important;
+  color: var(--biz-primary-color) !important;
+}

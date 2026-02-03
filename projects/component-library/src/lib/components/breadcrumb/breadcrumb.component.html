@@ -1,0 +1,21 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li
+      class="breadcrumb-item"
+      *ngFor="let breadcrumb of breadcrumbs; let i = index"
+      [class.breadcrumb-subitem]="i !== 0"
+      [attr.aria-current]="breadcrumb.isActive ? 'page' : null">
+      <ng-container *ngIf="!breadcrumb.isActive && breadcrumb.url">
+        <a [href]="breadcrumb.url" class="breadcrumb-item-anchor">
+          {{ breadcrumb.label }}
+        </a>
+      </ng-container>
+
+      <ng-container *ngIf="breadcrumb.isActive || !breadcrumb.url">
+        <span class="breadcrumb-item-anchor">
+          {{ breadcrumb.label }}
+        </span>
+      </ng-container>
+    </li>
+  </ol>
+</nav>

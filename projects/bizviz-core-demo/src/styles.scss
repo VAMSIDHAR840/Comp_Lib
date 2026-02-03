@@ -1,0 +1,82 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* You can add global styles to this file, and also import other style files */
+
+body {
+  margin: 0 !important;
+}
+
+.text-nowrap {
+  white-space: nowrap !important;
+}
+
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Material Tooltip Styles */
+.mat-mdc-tooltip {
+  --mdc-plain-tooltip-container-color: var(--biz-container-bg) !important;
+  --mdc-plain-tooltip-supporting-text-color: var(--biz-text-color) !important;
+  --mdc-plain-tooltip-container-shape: 4px !important;
+  --mdc-plain-tooltip-container-padding: 24px 16px !important;
+  --mdc-plain-tooltip-supporting-text-size: 14px !important;
+  --mdc-plain-tooltip-supporting-text-weight: 400 !important;
+  --mdc-plain-tooltip-container-height: auto !important;
+
+  background-color: var(--biz-container-bg) !important;
+  color: var(--biz-text-color) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  padding: 24px 16px !important;
+  border-radius: 4px !important;
+  border: 0.5px solid var(--biz-btn-secondary-border-color) !important;
+  margin: 8px 0 !important;
+  min-width: 80px !important;
+  max-width: 250px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  z-index: 99999 !important;
+  opacity: 1 !important;
+}
+
+/* Ensure tooltip surface has correct styles */
+.mdc-tooltip.mat-mdc-tooltip .mdc-tooltip__surface {
+  background-color: var(--biz-container-bg) !important;
+  color: var(--biz-text-color) !important;
+  font-size: 14px !important;
+  padding: 24px 16px !important;
+  border-radius: 4px !important;
+  border: 0.5px solid var(--biz-btn-secondary-border-color) !important;
+  min-height: unset !important;
+  max-width: 250px !important;
+  font-weight: normal !important;
+  line-height: 1.4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Mobile styles */
+@media (max-width: 480px) {
+  .mat-mdc-tooltip {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* Ensure tooltip is visible when shown */
+.mat-mdc-tooltip.mdc-tooltip--shown {
+  opacity: 1 !important;
+  z-index: 99999 !important;
+}
+
+/* Enable touch events on tooltip trigger */
+.mat-mdc-tooltip-trigger {
+  touch-action: auto !important;
+}

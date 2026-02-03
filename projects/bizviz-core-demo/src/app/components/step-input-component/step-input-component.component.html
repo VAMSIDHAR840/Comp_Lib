@@ -1,0 +1,32 @@
+<lib-container title="step-input">
+  <div class="d-flex justify-content-around">
+    <lib-step-input
+      [minValue]="0"
+      [maxValue]="5"
+      icon="plusMinus"
+      [initialvalue]="0"
+      [border]="true"
+      (inputnumber)="stepInput($event)"></lib-step-input>
+    <lib-step-input
+      [minValue]="0"
+      [maxValue]="5"
+      icon="arrowIcon"
+      [initialvalue]="0"
+      [border]="true"
+      (inputnumber)="stepInput($event)"></lib-step-input>
+    <lib-step-input
+      [minValue]="0"
+      [maxValue]="5"
+      icon="plusMinus"
+      [initialvalue]="0"
+      [border]="false"
+      (inputnumber)="stepInput($event)"></lib-step-input>
+    <lib-step-input
+      [minValue]="0"
+      [maxValue]="5"
+      icon="arrowIcon"
+      [initialvalue]="0"
+      [border]="false"
+      (inputnumber)="stepInput($event)"></lib-step-input>
+  </div>
+</lib-container>

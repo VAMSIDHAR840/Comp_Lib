@@ -1,0 +1,17 @@
+{
+  "extends": [
+    "plugin:@angular-eslint/recommended",
+    "eslint:recommended",
+    "plugin:@angular-eslint/template/process-inline-templates"
+  ],
+  "parserOptions": {
+    "project": ["tsconfig.json"]
+  },
+  "overrides": [
+    {
+      "files": ["*.html"],
+      "parser": "@angular-eslint/template-parser"
+    }
+  ],
+  "ignorePatterns": ["dist/*", "node_modules/*", "build/*"]
+}

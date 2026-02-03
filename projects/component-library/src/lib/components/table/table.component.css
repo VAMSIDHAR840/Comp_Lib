@@ -1,0 +1,124 @@
+.table-wrapper {
+  overflow: auto;
+  border: 1px solid #777;
+}
+
+.header-row {
+  background-color: var(--biz-table-header-bg);
+  box-shadow: 1px 1px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.custom-table {
+  width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: var(--biz-table-oddchild-bg);
+}
+
+table tbody tr:nth-child(even) {
+  background-color: var(--biz-table-evenchild-bg);
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 10px;
+}
+
+.row-table th,
+.row-table td {
+  border-bottom: 1px solid #777;
+  vertical-align: middle;
+}
+
+.column-table th,
+.column-table td {
+  border: 1px solid #777;
+}
+
+.custom-pagination .page-item {
+  margin: 0 4px;
+}
+
+.custom-pagination .page-item .page-link {
+  border: 0.2px solid #777;
+  color: var(--biz-text-color);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.custom-pagination .page-item.active .page-link {
+  background-color: var(--biz-primary-color);
+  color: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.custom-pagination .page-item.disabled .page-link {
+  color: #ccc;
+  pointer-events: none;
+}
+
+.custom-pagination .page-link {
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  background: var(--biz-table-bg);
+}
+
+.custom-pagination .page-link:hover {
+  background-color: #f1f1f1;
+}
+
+.next-previous {
+  height: 32px;
+}
+
+.next-previous a {
+  padding: 10px !important;
+  font-size: 13px !important;
+}
+
+.page-numbers {
+  height: 32px;
+  width: 32px;
+}
+.width-32 {
+  width: 32px !important;
+}
+
+.width-42 {
+  width: 42px !important;
+}
+.width-50 {
+  width: 50px !important;
+}
+.page-numbers a {
+  padding: 10px !important;
+}
+
+.hover-pointer:hover {
+  cursor: pointer;
+  background-color: var(--biz-table-row-hover) !important;
+}
+
+.selected-row {
+  background-color: var(--biz-table-row-select) !important;
+}
+
+.no-table-data {
+  height: 45%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  color: var(--biz-text-color);
+}

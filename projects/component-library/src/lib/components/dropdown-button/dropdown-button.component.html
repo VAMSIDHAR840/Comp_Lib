@@ -1,0 +1,15 @@
+<div class="dropdown d-flex justify-content-end filter-dropdown">
+  <button
+    class="biz-btn dropdown-toggle"
+    [class]="classNames"
+    type="button"
+    data-toggle="dropdown"
+    aria-expanded="false">
+    <div class="d-flex align-items-center h-100">
+      <ng-content select="[dropdown-toggle-content]"></ng-content>
+    </div>
+  </button>
+  <div class="dropdown-menu filter-menu" (click)="$event.stopPropagation()">
+    <ng-content select="[dropdown-menu-content]"></ng-content>
+  </div>
+</div>

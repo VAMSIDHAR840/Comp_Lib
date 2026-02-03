@@ -1,0 +1,220 @@
+.container {
+  flex-direction: column;
+  width: 252px;
+  align-items: flex-start;
+}
+
+.label {
+  color: var(--biz-secondary-color);
+  font-family: Lato;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.datefield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 252px;
+}
+
+.dateinputfield {
+  display: flex;
+  width: 252px;
+  height: 32px;
+  padding: 8px;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 6px;
+  border: 0.5px solid var(--biz-border-primary);
+  background: var(--dropdown-background-color);
+}
+
+.selectField {
+  display: flex;
+  width: 252px;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--biz-secondary-color);
+  font-family: Lato;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.datepickersvg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  height: 295px;
+  border-radius: 6px;
+  border: 0.5px solid var(--biz-border-primary);
+  width: 252px;
+  background: var(--dropdown-background-color);
+}
+
+.header {
+  display: flex;
+  padding: 4px 8px 4px 18px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  height: 40px;
+  border-bottom: 0.5px solid var(--biz-border-primary);
+}
+
+.month {
+  color: var(--biz-secondary-color);
+  text-align: center;
+  font-family: Lato;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.dateSection {
+  display: flex;
+  padding: 8px;
+  flex-direction: column;
+}
+
+.days {
+  display: flex;
+  padding: 10px 12px 10px 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day {
+  color: var(--biz-secondary-color);
+  text-align: center;
+  font-family: Lato;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.date {
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  padding: 10px 0px;
+  justify-content: center;
+  align-items: center;
+  color: var(--biz-secondary-color);
+  text-align: center;
+  font-family: Lato;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.prev-month {
+  color: var(--button-disabled-stroke);
+}
+.date:hover {
+  flex-shrink: 0;
+  background: var(--btn-breadcrumb-text);
+}
+
+.date.selected {
+  border-radius: 6px;
+  background: var(--calender-selected-color);
+  color: #fff;
+}
+
+.date.in-range {
+  background: var(--calender-range-color);
+}
+
+.date.start {
+  border-radius: 6px 0px 0px 6px;
+  background: var(--calender-selected-color);
+  color: #fff;
+}
+
+.date.end {
+  border-radius: 0px 6px 6px 0px;
+  background: var(--calender-selected-color);
+  color: #fff;
+}
+
+/* For range container */
+.rangeContainer {
+  width: 294px;
+  height: 100%;
+  padding-bottom: 20px;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 0.2px solid var(--biz-border-primary);
+  background: var(--biz-container-bg);
+}
+
+.rangeHead {
+  padding: 6px 20px;
+  border-bottom: 0.2px solid var(--biz-border-primary);
+}
+
+.rangeText {
+  color: var(--biz-secondary-color);
+  font-family: Lato;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.clrbtn {
+  color: var(--biz-btn-primary-color);
+  text-align: right;
+  font-family: Lato;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  border: none;
+  background-color: transparent;
+}
+
+.rangeBody {
+  padding: 4px 20px 0px 20px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.startRange .endRange {
+  display: flex;
+  padding: 4px 20px 0px 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+}
+
+.fromtext .totext {
+  color: var(--biz-secondary-text-color);
+  font-family: Lato;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}

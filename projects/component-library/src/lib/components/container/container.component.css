@@ -1,0 +1,16 @@
+.biz-conatainer {
+  padding: 16px;
+  height: 100%;
+  width: 100%;
+  background-color: var(--biz-container-bg);
+  border-radius: 6px;
+  /* box-shadow:
+    0px 0px 2px 0px var(--biz-container-box-shadow),
+    0px 1px 2px 0px var(--biz-container-box-shadow); */
+  border: 0.2px solid var(--biz-btn-secondary-border-color);
+}
+
+.biz-container-title {
+  margin-bottom: 20px;
+  font-weight: 700;
+}

@@ -1,0 +1,80 @@
+::ng-deep .notification {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--biz-border-primary);
+}
+
+::ng-deep .notification-danger {
+  color: var(--biz-danger-color);
+}
+::ng-deep .notification-warning {
+  color: var(--biz-notification-warning-color) !important;
+}
+::ng-deep .notification-success {
+  color: var(--biz-progress-bar-success) !important;
+}
+
+::ng-deep .notification-danger svg {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  fill: var(--biz-danger-color);
+}
+::ng-deep .notification-warning svg {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  fill: var(--biz-notification-warning-color);
+}
+
+::ng-deep .notification-success svg {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  fill: var(--biz-progress-bar-success);
+}
+
+::ng-deep .notification_text {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.12px;
+  color: var(--dropdown-border-color);
+}
+
+::ng-deep .notification-danger .notification_subtext {
+  color: var(--biz-danger-color);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.12px;
+}
+::ng-deep .notification-warning .notification_subtext {
+  color: var(--biz-notification-warning-color);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.12px;
+}
+::ng-deep .notification-success .notification_subtext {
+  color: var(--biz-progress-bar-success);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.12px;
+}
+
+::ng-deep .btn {
+  display: flex;
+  min-height: 24px !important;
+  padding: 0px 12px !important;
+  border: 1px solid var(--biz-btn-secondary-border-color) !important;
+  border-radius: 6px !important;
+  align-items: center;
+  font-size: 12px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: normal;
+  color: var(--biz-text-color) !important;
+}

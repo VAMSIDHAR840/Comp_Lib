@@ -1,0 +1,16 @@
+<ul class="nav nav-tabs">
+  <li
+    class="tab-item"
+    *ngFor="let tab of tabs"
+    [class.active]="tab.active"
+    [class.disabled]="tab.disabled">
+    <a class="tab-link" (click)="selectTab(tab)">
+      {{ tab.title }}
+    </a>
+  </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content mt-3">
+  <ng-content></ng-content>
+</div>

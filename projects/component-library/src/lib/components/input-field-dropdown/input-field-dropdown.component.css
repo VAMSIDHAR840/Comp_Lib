@@ -1,0 +1,97 @@
+/* Wrapper for the dropdown */
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  border: 0.5px solid var(--biz-secondary-text-color);
+  background: var(--biz-input-dropdown-backgroud);
+  color: var(--biz-secondary-text-color);
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Selected option display */
+.custom-dropdown-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Lato';
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--biz-secondary-text-color);
+  height: 32px;
+  padding: 8px 11px;
+}
+.custom-dropdown-selected:hover {
+  color: var(--biz-input-dropdown-border);
+}
+
+.custom-dropdown:hover {
+  border: 1px solid var(--biz-input-dropdown-border);
+}
+.custom-dropdown.selected {
+  border: 1px solid var(--biz-input-dropdown-active);
+}
+.custom-dropdown-selected.selected {
+  color: var(--biz-input-dropdown-active);
+}
+
+/* Dropdown arrow */
+.custom-arrow-icon {
+  margin-left: 10px;
+}
+
+/* Options list */
+.custom-dropdown-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  list-style: none;
+  height: 32px;
+  padding: 0 !important;
+  border-top: none;
+  display: none;
+  z-index: 10;
+  margin-top: 2px;
+}
+
+.custom-dropdown-options.show {
+  display: block;
+}
+
+/* Option item */
+.custom-dropdown-options li {
+  font-family: 'Lato';
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--biz-secondary-text-color);
+  padding: 8px 11px;
+  background-color: var(--biz-input-dropdown-backgroud);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  cursor: pointer;
+}
+
+.custom-dropdown-options li.hover {
+  background-color: var(--biz-input-dropdown-backgroud);
+  color: var(--biz-input-dropdown-border);
+  border: 1px solid var(--biz-input-dropdown-border);
+}
+
+.custom-dropdown-options li.selected {
+  background-color: var(--biz-input-backround);
+  color: var(--biz-input-dropdown-active);
+  border: 1px solid var(--biz-input-dropdown-active);
+}
+
+.custom-dropdown-options li:not(.hover):hover {
+  background-color: var(--biz-input-dropdown-bg);
+  color: var(--biz-secondary-text-color);
+}

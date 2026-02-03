@@ -1,0 +1,18 @@
+<div class="custom-dropdown">
+  <div class="custom-dropdown-selected" (click)="toggleDropdown()">
+    {{ selectedOption?.label || 'Select an option' }}
+    <lib-custom-icon
+      name="dropdown"
+      class="custom-arrow-icon"></lib-custom-icon>
+  </div>
+  <ul class="custom-dropdown-options" [class.show]="isDropdownOpen">
+    <li
+      *ngFor="let option of options"
+      [class.selected]="option.value === selectedOption?.value"
+      (click)="selectOption(option)"
+      (mouseenter)="hoverOption(option)"
+      [class.hover]="option.value === hoveredOption?.value">
+      {{ option.label }}
+    </li>
+  </ul>
+</div>

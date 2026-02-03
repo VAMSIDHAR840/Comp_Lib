@@ -1,0 +1,58 @@
+/* Tab container styling */
+.custom-nav-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--biz-btn-secondary-color);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: max-content;
+}
+
+/* Individual tab item */
+.custom-tab-item {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  padding: 12px 24px;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-tab-item .custom-tab-link {
+  text-decoration: none;
+  color: var(--dropdown-border-color);
+
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.custom-tab-item.active .custom-tab-link {
+  color: var(--biz-primary-color); /* Active text color */
+  font-weight: bold;
+}
+
+.custom-tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--biz-primary-color); /* Active underline color */
+  transition: width 0.3s ease;
+}
+
+/* Tab content area */
+.custom-tab-content {
+  margin-top: 20px;
+}
+
+.custom-tab-pane {
+  display: none;
+}
+
+.custom-tab-pane.active {
+  display: block;
+}

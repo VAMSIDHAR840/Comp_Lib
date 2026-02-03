@@ -1,0 +1,175 @@
+<!-- Single Date Picker (when isRange is false) -->
+<div *ngIf="!isRange" class="datefield">
+  <div class="label">
+    <div>Date</div>
+  </div>
+  <div class="dateinputfield" (click)="togglePopup('single')">
+    <div class="selectField">
+      {{ singleDate ? formattedSingleDate : 'Select Date' }}
+    </div>
+    <lib-custom-icon
+      name="calender"
+      color="secondary"
+      [width]="12"
+      [height]="12"></lib-custom-icon>
+  </div>
+  <div class="popup" *ngIf="showSinglePopup">
+    <!-- Calendar Popup -->
+    <div class="calendar">
+      <div class="header">
+        <div class="month">
+          {{ monthNames[currentMonth] }} {{ currentYear }}
+        </div>
+        <div class="arrows d-flex">
+          <span class="arrow_forward" (click)="changeMonth(-1)">
+            <lib-custom-icon
+              name="arrow_left"
+              color="secondary"></lib-custom-icon>
+          </span>
+          <span class="arrow_forward" (click)="changeMonth(1)">
+            <lib-custom-icon
+              name="arrow_forward"
+              color="secondary"></lib-custom-icon>
+          </span>
+        </div>
+      </div>
+      <div class="dateSection">
+        <div class="days">
+          <div class="day" *ngFor="let day of days">{{ day }}</div>
+        </div>
+        <div class="dates">
+          <div
+            *ngFor="let date of calendarDates"
+            class="date"
+            [class.selected]="isSelectedSingleDate(date)"
+            [class.prev-month]="isPrevMonth(date)"
+            (click)="selectSingleDate(date)">
+            {{ date.getDate() }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isRange" class="rangeContainer d-flex align-items-center">
+  <div
+    class="rangeHead d-flex justify-content-between align-items-start align-self-stretch">
+    <div class="rangeText">Date range</div>
+    <button class="clrbtn" (click)="clear()">Clear</button>
+  </div>
+  <div class="rangeBody d-flex align-items-start align-self-stretch">
+    <!-- Start Date Picker (when isRange is true) -->
+    <div class="startRange">
+      <div class="fromtext">From</div>
+      <div class="datefield">
+        <div class="dateinputfield" (click)="togglePopup('start')">
+          <div class="selectField">
+            {{ startDate ? formattedStartDate : 'Start date' }}
+          </div>
+          <lib-custom-icon
+            name="calender"
+            color="secondary"
+            [width]="12"
+            [height]="12"></lib-custom-icon>
+        </div>
+        <div class="popup" *ngIf="showStartPopup && !showEndPopup">
+          <!-- Start Date Calendar -->
+          <div class="calendar">
+            <div class="header">
+              <div class="month">
+                {{ monthNames[currentMonth] }} {{ currentYear }}
+              </div>
+              <div class="arrows d-flex">
+                <span class="arrow_left" (click)="changeMonth(-1)">
+                  <lib-custom-icon
+                    name="arrow_left"
+                    color="secondary"></lib-custom-icon>
+                </span>
+                <span class="arrow_forward" (click)="changeMonth(1)">
+                  <lib-custom-icon
+                    name="arrow_forward"
+                    color="secondary"></lib-custom-icon>
+                </span>
+              </div>
+            </div>
+            <div class="dateSection">
+              <div class="days">
+                <div class="day" *ngFor="let day of days">{{ day }}</div>
+              </div>
+              <div class="dates">
+                <div
+                  *ngFor="let date of calendarDates"
+                  class="date"
+                  [class.start]="isStartDate(date)"
+                  [class.end]="isEndDate(date)"
+                  [class.selected]="isSelectedStartDate(date)"
+                  [class.prev-month]="isPrevMonth(date)"
+                  [class.in-range]="isDateInRange(date)"
+                  (click)="selectStartDate(date)">
+                  {{ date.getDate() }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Date Picker (when isRange is true) -->
+    <div class="endRange">
+      <div class="totext">To</div>
+      <div class="datefield">
+        <div class="dateinputfield" (click)="togglePopup('end')">
+          <div class="selectField">
+            {{ endDate ? formattedEndDate : 'End date' }}
+          </div>
+          <lib-custom-icon
+            name="calender"
+            color="secondary"
+            [width]="12"
+            [height]="12"></lib-custom-icon>
+        </div>
+        <div class="popup" *ngIf="showEndPopup && !showStartPopup">
+          <!-- End Date Calendar -->
+          <div class="calendar">
+            <div class="header">
+              <div class="month">
+                {{ monthNames[currentMonth] }} {{ currentYear }}
+              </div>
+              <div class="arrows d-flex">
+                <span class="leftArrow" (click)="changeMonth(-1)">
+                  <lib-custom-icon
+                    name="arrow_left"
+                    color="secondary"></lib-custom-icon>
+                </span>
+                <span class="arrow_forward" (click)="changeMonth(1)">
+                  <lib-custom-icon
+                    name="arrow_forward"
+                    color="secondary"></lib-custom-icon>
+                </span>
+              </div>
+            </div>
+            <div class="dateSection">
+              <div class="days">
+                <div class="day" *ngFor="let day of days">{{ day }}</div>
+              </div>
+              <div class="dates">
+                <div
+                  *ngFor="let date of calendarDates"
+                  class="date"
+                  [class.selected]="isSelectedEndDate(date)"
+                  [class.in-range]="isDateInRange(date)"
+                  [class.start]="isStartDate(date)"
+                  [class.end]="isEndDate(date)"
+                  [class.prev-month]="isPrevMonth(date)"
+                  (click)="selectEndDate(date)">
+                  {{ date.getDate() }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

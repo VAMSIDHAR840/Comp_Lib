@@ -1,0 +1,82 @@
+.list-item {
+  cursor: default;
+  padding: 5px 12px;
+  grid-gap: 8px;
+  gap: 8px;
+  border-radius: 4px;
+  border: 0.2px solid var(--biz-border-primary);
+  background: var(--biz-container-bg);
+  margin-bottom: 6px;
+}
+
+.dbicon {
+  width: 147px;
+  gap: 11px;
+  flex: 1;
+}
+
+.conname {
+  color: var(--biz-secondary-color);
+  font-family: Lato;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  word-wrap: break-word;
+}
+
+.contype {
+  color: var(--biz-secondary-color);
+  font-family: Lato;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.editOptions {
+  display: none;
+  width: 37.662px;
+}
+.list-item.selected {
+  border-color: var(--biz-primary-color);
+  color: var(--biz-primary-color);
+}
+.list-item.selected .conname {
+  color: var(--biz-primary-color);
+}
+
+.list-item.selected .contype {
+  color: var(--biz-primary-color);
+}
+.list-item.selected .editOptions {
+  cursor: pointer;
+  display: flex;
+}
+/* Hover state */
+.list-item:hover {
+  border-color: var(--biz-primary-color);
+  color: var(--biz-primary-color);
+}
+.conDetails {
+  overflow: hidden;
+}
+.list-item:hover .conname {
+  color: var(--biz-primary-color);
+}
+
+.list-item:hover .contype {
+  color: var(--biz-primary-color);
+}
+.list-item:hover .editOptions {
+  cursor: pointer;
+  display: flex;
+}
+/* Add ellipsis for overflow */
+.conname,
+.contype {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}

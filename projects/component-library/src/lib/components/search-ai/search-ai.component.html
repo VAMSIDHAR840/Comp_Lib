@@ -1,0 +1,68 @@
+<div
+  class="biz-search-ai-container"
+  [ngClass]="{ border1: loading, border2: !loading }">
+  <input
+    #searchInput
+    type="text"
+    class="biz-search-input"
+    (keyup.enter)="triggerSearch()"
+    aria-label="Search"
+    aria-describedby="basic-addon1"
+    [placeholder]="placeholder" />
+  <div class="biz-search-right">
+    <ng-container *ngIf="loading">
+      <span class="biz-loader"></span>
+      <lib-custom-icon
+        [matTooltip]="'Stop'"
+        [matTooltipClass]="'mat-mdc-tooltip'"
+        matTooltipPosition="below"
+        name="pipeline_stop"
+        color="danger"
+        [width]="12"
+        [height]="12"
+        (click)="onStop()"
+        style="cursor: pointer"></lib-custom-icon>
+    </ng-container>
+    <ng-container *ngIf="!showButtons && !loading">
+      <lib-custom-icon
+        name="enter"
+        color="primary"
+        (click)="triggerSearch()"
+        style="cursor: pointer"></lib-custom-icon>
+      <lib-custom-icon
+        [matTooltip]="'Close'"
+        [matTooltipClass]="'mat-mdc-tooltip'"
+        matTooltipPosition="below"
+        name="close"
+        color="secondary"
+        [width]="16"
+        [height]="16"
+        (click)="onClose()"
+        style="cursor: pointer"></lib-custom-icon>
+    </ng-container>
+    <ng-container *ngIf="showButtons">
+      <lib-button
+        name="Accept"
+        classNames="biz-btn-primary biz-btn-sm"
+        (click)="onAccept()"
+        style="cursor: pointer"
+        >Accept</lib-button
+      >
+      <lib-button
+        name="Reject"
+        classNames="biz-btn-secondary biz-btn-sm"
+        (click)="onReject()"
+        style="cursor: pointer"
+        >Reject</lib-button
+      >
+      <lib-custom-icon
+        [matTooltip]="'Regenerate'"
+        [matTooltipClass]="'mat-mdc-tooltip'"
+        matTooltipPosition="below"
+        name="refresh"
+        color="secondary"
+        (click)="onRegenerate()"
+        style="cursor: pointer"></lib-custom-icon>
+    </ng-container>
+  </div>
+</div>

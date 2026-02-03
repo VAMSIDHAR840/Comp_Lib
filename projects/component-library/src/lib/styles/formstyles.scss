@@ -1,0 +1,39 @@
+.form-control {
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  border-color: var(--dropdown-border-color) !important;
+  background-color: transparent !important;
+  color: var(--biz-secondary-color) !important;
+}
+
+.form-control::placeholder {
+  color: var(--biz-secondary-color) !important;
+}
+
+.form-control:focus {
+  border-color: var(--biz-primary-color) !important;
+  box-shadow: none !important;
+}
+
+.form-control:hover {
+  border-color: var(--biz-primary-color) !important;
+}
+
+.form-select:focus {
+  border-color: var(--biz-primary-color) !important;
+  box-shadow: none !important;
+}
+
+.form-select {
+  // background-image: url('../assets/icons/dropdown.svg') !important;
+  background-size: 25px 25px !important;
+}
+
+.form-select-sm {
+  height: 32px !important;
+  border-radius: 6px !important;
+  border: 0.5px solid !important;
+  background-color: var(--dropdown-background-color) !important;
+  border-color: var(--dropdown-border-color) !important;
+  color: var(--biz-secondary-color) !important;
+}

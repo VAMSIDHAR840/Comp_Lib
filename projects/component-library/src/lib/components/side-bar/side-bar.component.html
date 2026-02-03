@@ -1,0 +1,99 @@
+<div class="sidenav-container" [style.width]="collapsed ? '58px' : '220px'">
+  <div class="sidebar">
+    <ng-container *ngFor="let item of navList">
+      <a
+        class="sidebar-item"
+        [class.active-item]="item?.selected || isSubItemsSelected(item)"
+        (mouseenter)="collapsed && showPopup(item)"
+        (mouseleave)="collapsed && hidePopup(item)"
+        (click)="
+          (collapsed && !item.subItems?.length) || !collapsed
+            ? onItemClick(item)
+            : null
+        ">
+        <lib-custom-icon
+          [name]="item.icon"
+          [color]="
+            item?.selected || isSubItemsSelected(item) ? 'primary' : 'secondary'
+          ">
+        </lib-custom-icon>
+        <div *ngIf="!collapsed" class="flex-grow-1">
+          {{ item.name }}
+        </div>
+        <lib-custom-icon
+          *ngIf="!collapsed && item.subItems?.length"
+          [name]="'arrow_down'"
+          [color]="
+            item?.selected || isSubItemsSelected(item) ? 'primary' : 'secondary'
+          ">
+        </lib-custom-icon>
+      </a>
+
+      <!-- Popup Menu for Collapsed Sidebar -->
+      <div
+        class="popup-menu"
+        *ngIf="collapsed && item.showPopup && item.subItems?.length"
+        (mouseleave)="collapsed && hidePopup(item)"
+        (mouseenter)="collapsed && keepPopupOpen(item)">
+        <a
+          class="sidebar-item"
+          *ngFor="let subItem of item.subItems"
+          [class.active-subItem]="
+            parentRoute === item?.route && subItem.subRoute === selectedRoute
+          "
+          (click)="onSubItemClick(subItem, item); $event.stopPropagation()">
+          <lib-custom-icon
+            [name]="subItem.icon"
+            [color]="
+              parentRoute === item?.route && subItem.subRoute === selectedRoute
+                ? 'primary'
+                : 'secondary'
+            "></lib-custom-icon>
+          <span>{{ subItem.name }}</span>
+        </a>
+      </div>
+
+      <!-- Inline Submenu for Expanded Sidebar -->
+      <div *ngIf="!collapsed" [class]="item.selected ? 'd-block' : 'd-none'">
+        <a
+          class="sidebar-item sidebar-subItem"
+          [class.active-subItem]="
+            parentRoute === item?.route && subItem.subRoute === selectedRoute
+          "
+          *ngFor="let subItem of item.subItems"
+          (click)="onSubItemClick(subItem, item)">
+          <lib-custom-icon
+            [name]="subItem.icon"
+            [color]="
+              parentRoute === item?.route && subItem.subRoute === selectedRoute
+                ? 'primary'
+                : 'secondary'
+            ">
+          </lib-custom-icon>
+          <div *ngIf="!collapsed" class="flex-grow-1">{{ subItem.name }}</div>
+        </a>
+      </div>
+    </ng-container>
+  </div>
+  <div>
+    <a class="sidebar-item" (click)="collapse()">
+      <lib-custom-icon *ngIf="!collapsed" name="collapse" [color]="'secondary'">
+      </lib-custom-icon>
+      <lib-custom-icon *ngIf="collapsed" name="arrowback" [color]="'secondary'">
+      </lib-custom-icon>
+      <div *ngIf="!collapsed" class="flex-grow-1">Collapse</div>
+    </a>
+    <!-- <div class="d-flex align-items-center mb-2 mx-2 py-1 col-gap2">
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="darkMode"
+          (change)="toggleDarkMode()" />
+        <span class="slider"></span>
+      </label>
+      <div *ngIf="!collapsed" class="biz-text-overflow biz-text-secondary">
+        Dark mode
+      </div>
+    </div> -->
+  </div>
+</div>

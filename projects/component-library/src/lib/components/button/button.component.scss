@@ -1,0 +1,170 @@
+/* Text buttons */
+.biz-btn {
+  display: flex;
+  padding: 0px 8px;
+  align-items: center;
+  gap: 4px;
+  color: var(--biz-text-color);
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 12px;
+  border-radius: 6px;
+  transition: 0.15s ease-in-out;
+  min-height: 32px;
+}
+
+.biz-btn-sm {
+  min-height: 24px;
+}
+
+.biz-btn:not(:disabled) {
+  cursor: pointer;
+}
+
+.biz-btn:disabled {
+  opacity: 0.6;
+}
+
+/* Text Primaty button*/
+.biz-btn-primary {
+  // background-color: var(--biz-btn-primary-color);
+  background-color: var(--biz-primary-color);
+  color: #fff;
+  border: 1px solid var(--biz-btn-primary-border-color);
+
+  &:hover {
+    background: var(--biz-btn-primary-color) !important;
+  }
+}
+
+/* Text Secondary button*/
+.biz-btn-secondary {
+  background-color: var(--biz-btn-secondary-color);
+  color: #fff;
+  border: 1px solid var(--biz-btn-secondary-border-color);
+}
+
+.biz-btn-secondary:hover {
+  opacity: 0.8;
+}
+
+/* Text Primaty outline button*/
+.biz-btn-outline-primary {
+  border-color: var(--biz-btn-primary-color);
+  color: var(--biz-btn-primary-color);
+  background-color: transparent;
+}
+
+/* Text Secondary outline button*/
+.biz-btn-outline-secondary {
+  border-color: var(--biz-btn-secondary-border-color);
+  color: var(--biz-btn-secondary-color);
+  background-color: transparent;
+}
+
+.biz-btn-outline-primary:hover {
+  opacity: 0.8;
+}
+
+.biz-btn-outline-secondary:hover {
+  opacity: 0.8;
+}
+
+/* Icon Button Base Style */
+.biz-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 0.3rem;
+  transition:
+    background-color 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--biz-text-color);
+}
+
+.biz-icon-btn .mat-icon {
+  color: var(--biz-text-color) !important;
+}
+
+.biz-icon-btn:hover {
+  background-color: #c9c9c929;
+}
+
+.biz-icon-btn:not(:disabled) {
+  cursor: pointer;
+}
+
+.biz-icon-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Primary Icon Button */
+.biz-icon-btn-primary {
+  background-color: var(--biz-btn-primary-color);
+  color: #fff;
+  border: 1px solid var(--biz-btn-primary-border-color);
+}
+
+.biz-icon-btn-primary:hover {
+  background-color: var(--biz-btn-primary-hover-color);
+  opacity: 0.9;
+}
+
+/* Secondary Icon Button */
+.biz-icon-btn-secondary {
+  background-color: var(--biz-btn-secondary-color);
+  color: #fff;
+  border: 1px solid var(--biz-btn-secondary-border-color);
+}
+
+.biz-icon-btn-secondary:hover {
+  background-color: var(--biz-btn-secondary-hover-color);
+  opacity: 0.9;
+}
+
+/* Outline Primary Icon Button */
+.biz-icon-btn-outline-primary {
+  background-color: transparent;
+  color: var(--biz-btn-primary-color);
+  border: 1px solid var(--biz-btn-primary-border-color);
+}
+
+.biz-icon-btn-outline-primary:not(:disabled):hover {
+  background-color: var(--biz-btn-primary-color);
+  color: #fff;
+}
+
+/* Outline Secondary Icon Button */
+.biz-icon-btn-outline-secondary {
+  background-color: transparent;
+  color: var(--biz-btn-secondary-color);
+  border: 1px solid var(--biz-btn-secondary-border-color);
+}
+
+.biz-icon-btn-outline-secondary:hover {
+  background-color: var(--biz-btn-secondary-color);
+  color: #fff;
+}
+
+.biz-btn-on {
+  background-color: var(--biz-progress-bar-success) !important;
+  border-color: var(--border-on-color) !important;
+  padding: 0px 12px;
+  height: 24px !important;
+  min-height: 0px !important;
+}
+
+.biz-btn-off {
+  padding: 0px 12px;
+  height: 24px !important;
+  min-height: 0px !important;
+}
+
+.biz-btn-off:hover,
+.biz-btn-on:hover {
+  opacity: 1 !important;
+}

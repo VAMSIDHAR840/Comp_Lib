@@ -1,0 +1,10 @@
+<div class="biz-search-container">
+  <lib-custom-icon [width]="15" [height]="15" name="search"></lib-custom-icon>
+  <input
+    type="text"
+    class="biz-search-input"
+    (keyup)="onKeyup($event)"
+    aria-label="Search"
+    aria-describedby="basic-addon1"
+    [placeholder]="placeholder" />
+</div>

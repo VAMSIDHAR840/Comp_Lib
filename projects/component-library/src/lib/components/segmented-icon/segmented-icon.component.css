@@ -1,0 +1,30 @@
+.btn-first {
+  border: 1px solid var(--biz-btn-secondary-border-color);
+  border-radius: 6px 0 0 6px !important;
+}
+
+.btn-last {
+  border: 1px solid var(--biz-btn-secondary-border-color);
+  border-radius: 0 6px 6px 0 !important;
+}
+.btn-middle {
+  border-radius: 0 !important;
+}
+.btn1 {
+  display: flex;
+  min-height: 24px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--biz-btn-secondary-border-color) !important;
+  border-radius: 6px;
+  align-items: center;
+  font-size: 12px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: normal;
+  color: var(--biz-text-color) !important;
+}
+
+.btn-check:checked + .btn1 {
+  background-color: transparent;
+  border: 2px solid var(--biz-btn-secondary-border-color) !important;
+}

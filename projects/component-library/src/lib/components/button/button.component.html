@@ -1,0 +1,28 @@
+<div>
+  <button
+    type="button"
+    [class]="
+      (buttonType === 'icon' ? 'biz-icon-btn ' : 'biz-btn ') + classNames
+    "
+    [disabled]="disabled"
+    (click)="clickButton()">
+    <ng-container *ngIf="buttonType === 'text'">
+      <div
+        class="d-flex align-items-center justify-content-center"
+        [style.column-gap]="suffixIcon || preffixIcon ? '4px' : '0'">
+        <lib-custom-icon
+          *ngIf="preffixIcon"
+          [name]="preffixIcon"
+          [color]="iconColor"></lib-custom-icon>
+        <span><ng-content></ng-content></span>
+        <lib-custom-icon
+          *ngIf="suffixIcon"
+          [name]="suffixIcon"
+          [color]="iconColor"></lib-custom-icon>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="buttonType === 'icon'">
+      <lib-custom-icon [name]="icon" [color]="iconColor"></lib-custom-icon>
+    </ng-container>
+  </button>
+</div>

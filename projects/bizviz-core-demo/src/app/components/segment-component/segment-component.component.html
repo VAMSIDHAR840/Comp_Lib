@@ -1,0 +1,18 @@
+<lib-segmented-icon
+  class="p-2"
+  [columnValues]="items"
+  (selectedValue)="onRadioChange($event)"></lib-segmented-icon>
+<lib-container title="Segmented Icon">
+  <ng-container *ngIf="selectedValue === 'DQ Dashboard'">
+    <app-pin></app-pin>
+  </ng-container>
+  <ng-container *ngIf="selectedValue === 'Data Prep +'">
+    <app-more></app-more>
+  </ng-container>
+  <ng-container *ngIf="selectedValue === 'Preview'">
+    <app-save></app-save>
+  </ng-container>
+  <ng-container *ngIf="selectedValue === 'Publish'">
+    <app-add></app-add>
+  </ng-container>
+</lib-container>

@@ -1,0 +1,12 @@
+<lib-container title="Date-picker">
+  <div class="d-flex justify-content-around">
+    <lib-date-picker
+      [isRange]="false"
+      (dateSelected)="handleSingleDate($event)"
+      (rangeSelected)="handleDateRange($event)"></lib-date-picker>
+    <lib-date-picker
+      [isRange]="true"
+      (dateSelected)="handleSingleDate($event)"
+      (rangeSelected)="handleDateRange($event)"></lib-date-picker>
+  </div>
+</lib-container>

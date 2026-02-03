@@ -1,0 +1,53 @@
+<div class="filter-section">
+  <!-- First Section: Input and Filter Button -->
+  <div class="input-section">
+    <lib-filter-chips
+      [savedValues]="savedValues"
+      [extraValues]="extraValues"
+      [displayedValues]="displayedValues"
+      (removeSavedValue)="removeSavedValue($event)"></lib-filter-chips>
+    <a class="filter-btn ffilter" (click)="toggleCheckboxSection()">
+      <lib-custom-icon name="filter" color="white"></lib-custom-icon>
+      <span class="filterbtn--text text-white" style="font-weight: normal">
+        Filter
+      </span>
+    </a>
+  </div>
+  <!-- Second Section: Dynamic List Group -->
+  <div *ngIf="showCheckboxSection" class="filter-box-container">
+    <div class="filter-header">
+      <p class="filterbtn--text my-auto">Filters</p>
+      <lib-custom-icon
+        name="close"
+        color="textsecondary"
+        (click)="toggleCheckboxSection()"></lib-custom-icon>
+    </div>
+    <div class="filter-search">
+      <lib-search (filterValue)="onSearch($event)"></lib-search>
+    </div>
+    <div class="filter-clear">
+      <a class="filter--clearAll" (click)="clearAll()">Clear all</a>
+    </div>
+    <span class="filterbtn--text">Filter title</span>
+    <ul class="list-group">
+      <li *ngFor="let item of filteredData" class="list-group-item">
+        <input
+          class="filter--input"
+          type="checkbox"
+          [id]="item"
+          [value]="item"
+          [checked]="savedValues.includes(item)"
+          (change)="onCheckboxChange($event, item)" />
+        <label [for]="item" class="ml-2 filter--label">{{ item }}</label>
+      </li>
+    </ul>
+    <div
+      class="action-buttons d-flex justify-content-end align-items-center"
+      style="gap: 16px">
+      <span class="filter-btn fcancel" (click)="toggleCheckboxSection()"
+        >Cancel</span
+      >
+      <span class="filter-btn fsave" (click)="saveSelection()">Apply</span>
+    </div>
+  </div>
+</div>

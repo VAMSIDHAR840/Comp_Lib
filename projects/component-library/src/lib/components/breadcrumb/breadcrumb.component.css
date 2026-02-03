@@ -1,0 +1,44 @@
+::ng-deep .breadcrumb {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+::ng-deep .breadcrumb-item {
+  display: flex !important;
+  align-items: center !important;
+}
+
+::ng-deep .breadcrumb-item .breadcrumb-item-anchor {
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-style: normal;
+  font-weight: 400 !important;
+  line-height: normal;
+  color: var(--dropdown-border-color) !important;
+}
+
+::ng-deep .breadcrumb-item:not(:first-child).active .breadcrumb-item-anchor {
+  color: var(--biz-primary-color) !important;
+  /* text-decoration: underline !important; */
+}
+::ng-deep .breadcrumb-item:not(:first-child):hover .breadcrumb-item-anchor {
+  color: var(--btn-breadcrumb-text) !important;
+  /* text-decoration: underline !important; */
+}
+
+/* ::ng-deep .breadcrumb-item.active .breadcrumb-item-anchor {
+  color: var(--biz-primary-color);
+  font-weight: 600 !important; 
+  text-decoration: none !important;
+} */
+
+/* ::ng-deep .breadcrumb-item:not(:first-child) a {
+  color: var(--biz-primary-color) !important;
+} */
+
+/* ::ng-deep .breadcrumb-item-anchor:hover {
+  color: var(--dropdown-border-color);
+} */

@@ -1,0 +1,6 @@
+.chip-design {
+  border-radius: 16px;
+  color: var(----biz-chip-success);
+  padding: 4px 8px;
+  width: fit-content;
+}

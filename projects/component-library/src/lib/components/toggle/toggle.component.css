@@ -1,0 +1,27 @@
+::ng-deep .form-check-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+::ng-deep .form-check {
+  display: flex;
+  width: 39px;
+  height: 20px;
+  padding-right: 1px;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+::ng-deep .form-check-input {
+  width: 39px;
+  height: 20px;
+}
+
+::ng-deep .form-check-input:checked {
+  background-color: var(--biz-primary-color) !important;
+  border: 1px solid var(--biz-primary-color) !important;
+}
+::ng-deep .form-check-input:focus {
+  border-color: var(--biz-primary-color) !important;
+  outline: 0;
+  box-shadow: unset !important;
+}

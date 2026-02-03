@@ -1,0 +1,11 @@
+<div class="switch-container">
+  <div
+    *ngFor="let option of options; let i = index"
+    class="switch-option"
+    [class.active]="option === selectedOption"
+    [class.start]="i === 0 && options.length > 1"
+    [class.end]="i === options.length - 1 && options.length > 1"
+    (click)="selectOption(option)">
+    {{ option }}
+  </div>
+</div>

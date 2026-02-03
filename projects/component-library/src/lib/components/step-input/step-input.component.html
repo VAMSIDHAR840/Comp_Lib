@@ -1,0 +1,25 @@
+<div
+  class="stepcontainer"
+  [class.showborder]="border"
+  (mouseenter)="hovered = true"
+  (mouseleave)="hovered = false">
+  <div style="cursor: pointer" (click)="decrement()">
+    <lib-custom-icon
+      name="{{ leftIcon }}"
+      [color]="hovered ? 'primary' : 'secondary'"></lib-custom-icon>
+  </div>
+  <div class="stepnumber">
+    <input
+      type="number"
+      [min]="minValue"
+      [step]="stepValue"
+      [max]="maxValue"
+      [value]="stepNumber"
+      (input)="onInput($event)" />
+  </div>
+  <div style="cursor: pointer" (click)="increment()">
+    <lib-custom-icon
+      name="{{ rightIcon }}"
+      [color]="hovered ? 'primary' : 'secondary'"></lib-custom-icon>
+  </div>
+</div>

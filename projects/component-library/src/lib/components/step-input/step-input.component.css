@@ -1,0 +1,50 @@
+.stepcontainer {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  height: 26px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.stepcontainer.showborder {
+  border-radius: 6px;
+  border: 1px solid var(--biz-container-border-color);
+  padding: 16px 8px;
+}
+.stepcontainer.showborder:hover {
+  border: 1px solid var(--biz-primary-color);
+}
+
+.stepnumber input {
+  width: 26px;
+  height: 16px;
+  color: var(--biz-secondary-text-color);
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.stepcontainer:hover .stepnumber input {
+  color: var(--biz-primary-color);
+}
+.input:focus {
+  outline: none;
+  border: none;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield; /* For Firefox */
+}
